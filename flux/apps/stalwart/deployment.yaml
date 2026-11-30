@@ -47,7 +47,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: stalwart
-        image: mirror.gcr.io/stalwartlabs/stalwart:v1.1.1@sha256:5ebdf474b237161742fe4309396af4ae8797c938e8e6eb7e2d4837332c4f9851
+        image: mirror.gcr.io/stalwartlabs/stalwart:v1.2.2@sha256:7e81ee9912eb3b45eee2e5b75c3c85b316162fdb88257c22a891506d19e4ffa2
         args:
         - --config
         - /etc/stalwart/config.json
