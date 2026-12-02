@@ -90,13 +90,6 @@ spec:
         # metadata documents are disabled". Keep it equal to route.yaml.
         - name: STALWART_PUBLIC_URL
           value: https://stalwart.yewolf.fr
-        # One start only, for the 1.2 upgrade: adds the permissions 1.2
-        # introduced (mail rules, safe/blocked senders, calendar settings,
-        # Exchange) to the default roles, which were created by 1.0 and do not
-        # have them. Removed in the next commit — left set, every start would
-        # re-add a permission someone had taken off a default role on purpose.
-        - name: STALWART_UPDATE_ROLE_PERMISSIONS
-          value: "true"
         volumeMounts:
         - name: config
           mountPath: /etc/stalwart/config.json
