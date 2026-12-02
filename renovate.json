@@ -88,10 +88,9 @@
       "automerge": false
     },
     {
-      "description": "Critical apps are never merged automatically: they gate other things (authentik, registry, woodpecker), hold data nothing regenerates (vaultwarden, immich, paperless, dawarich, stalwart, rustfs), or put breaking changes in calver minors (home-assistant, esphome). One PR per app.",
+      "description": "Critical apps are never merged automatically: they gate other things (authentik, registry, woodpecker), hold data nothing regenerates (vaultwarden, immich, paperless, stalwart, rustfs), or put breaking changes in calver minors (home-assistant, esphome). One PR per app.",
       "matchFileNames": [
         "flux/apps/authentik/**",
-        "flux/apps/dawarich/**",
         "flux/apps/home-assistant/**",
         "flux/apps/immich/**",
         "flux/apps/paperless/**",

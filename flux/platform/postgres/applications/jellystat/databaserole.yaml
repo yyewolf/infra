@@ -8,8 +8,7 @@
 #
 # The alternative is granting a role in the *shared* cluster the standing right
 # to create databases, permanently, to silence a log line from one statement
-# that only ever needed to succeed once. Same trade as the postgis note in
-# ../dawarich/database.yaml, resolved the same way.
+# that only ever needed to succeed once.
 apiVersion: postgresql.cnpg.io/v1
 kind: DatabaseRole
 metadata:

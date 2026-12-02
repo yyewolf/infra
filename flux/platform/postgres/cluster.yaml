@@ -60,7 +60,9 @@ spec:
     shared_preload_libraries:
     - vchord.so
 
-    # PostGIS, for dawarich. Mounted as a read-only ImageVolume rather than
+    # PostGIS. Added for dawarich, which is gone; nothing in git enables it
+    # any more, but the retained `dawarich` database still has it installed,
+    # so drop that database before removing this block. Mounted as a read-only ImageVolume rather than
     # baked into `imageName` above, which is the whole reason this cluster can
     # have it at all: the image is a VectorChord build, there is no upstream
     # image carrying both vchord and postgis, and swapping to
