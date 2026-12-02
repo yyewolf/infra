@@ -32,7 +32,7 @@ spec:
       automountServiceAccountToken: false
       containers:
       - name: create-bucket
-        image: amazon/aws-cli:2.41.1@sha256:538a9a80bc7c78e3228bc65100404a5dbd89ad812a547004c05ea20109543432
+        image: amazon/aws-cli:2.43.2@sha256:a78e90514d530c381797ce712a684c3213a0ef12b984837891041aa35766fd49
         command: ["/bin/sh", "-c"]
         args:
         - |
