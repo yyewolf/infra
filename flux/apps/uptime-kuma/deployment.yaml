@@ -25,11 +25,15 @@ spec:
           type: RuntimeDefault
       containers:
       - name: uptime-kuma
-        # Same image and digest the root cluster runs, deliberately: the move
-        # is a dump/restore, so the schema on both ends has to be the one this
-        # exact build migrates to. Upgrade after the move has landed, not as
-        # part of it.
-        image: louislam/uptime-kuma:2.0.0-beta.4@sha256:128685b2fb6e6caa4765220edb4458e107bb2b26af7ba43c320df8e3c3ea8e92
+        # A stable tag on purpose. This ran 2.0.0-beta.4 through the move from
+        # the root cluster, and Renovate keeps a prerelease on the prerelease
+        # track — its next offer was 3.0.0-beta.4, an in-place migration to a
+        # new auth layer with no downgrade path, for a tenant's instance.
+        # 2.0.0-beta.4 -> 2.5.13 was run against MySQL 9.7 before it landed:
+        # 30 knex migrations, applied by the entrypoint on first start. They
+        # are forward-only, so going back is a restore of platform/mysql, not
+        # an image revert.
+        image: louislam/uptime-kuma:2.5.13@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false

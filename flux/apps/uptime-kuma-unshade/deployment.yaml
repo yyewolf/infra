@@ -33,8 +33,9 @@ spec:
         # together. A fresh install of this build against MySQL 9.7 was tested
         # before this landed: knex's own DDL comes out as expression defaults
         # (`DEFAULT ('[]')`), so none of the MariaDB-dump rewriting the first
-        # instance needed applies to a database this creates itself.
-        image: louislam/uptime-kuma:2.0.0-beta.4@sha256:128685b2fb6e6caa4765220edb4458e107bb2b26af7ba43c320df8e3c3ea8e92
+        # instance needed applies to a database this creates itself. Stable
+        # rather than a 3.0 beta for the reason given there.
+        image: louislam/uptime-kuma:2.5.13@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
