@@ -29,7 +29,7 @@ spec:
         kubernetes.io/hostname: w-1
       containers:
       - name: piper
-        image: lscr.io/linuxserver/piper:2.5.4@sha256:bbbe7cea4fd92eb47cecad67c7fabe50e94c67612aa7757c3d1c55dd02293282
+        image: lscr.io/linuxserver/piper:2.5.4@sha256:12f57fae6495e48a68962e0b084d9bd17bb034abb8b07201dfbe6d2f5931fd26
         securityContext:
           allowPrivilegeEscalation: false
           seccompProfile: {type: RuntimeDefault}
