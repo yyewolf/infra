@@ -1,0 +1,95 @@
+# A StatefulSet at one replica: the claim is ReadWriteOnce and the server
+# rewrites its snapshot in it, so the old pod must be gone before its
+# replacement starts.
+#
+# The image is built by hand for now (no CI yet), from the lemanlive repo:
+#   docker buildx build --platform linux/amd64 -t lemanlive-base .
+# and then one more layer with the track graph, which the Dockerfile does not
+# build (it needs 1 GB of OpenStreetMap extracts and `make graph`):
+#   FROM lemanlive-base
+#   COPY graph.bin /app/graph.bin
+#   ENV LEMANLIVE_GRAPH=/app/graph.bin
+# The graph is in the image and not on the claim because its format belongs to
+# the code that reads it: a server with another graph version draws straight
+# lines. The base is distroless static, so there is no shell and nothing writes
+# outside /cache: the root filesystem is read-only.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: lemanlive
+spec:
+  replicas: 1
+  serviceName: lemanlive
+  selector:
+    matchLabels:
+      app: lemanlive
+  template:
+    metadata:
+      labels:
+        app: lemanlive
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false
+      containers:
+      - name: lemanlive
+        image: ghcr.io/yyewolf/lemanlive:0.4.1@sha256:a5c164c2bdb9397c1fa5bde9b55f63d6f027dcf6627bcfcc00bf3995781b3f01
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        env:
+        # The whole timetable is held in memory and a rebuild (a new feed, a
+        # new graph) routes every trip: about 3 GiB resident at the peak. The
+        # Go runtime is told to stay under the limit rather than find it.
+        - name: GOMEMLIMIT
+          value: 3GiB
+        # OTD_API_KEY (real-time) and OTD_FORMATION_KEY (train formations).
+        envFrom:
+        - secretRef:
+            name: lemanlive-secrets
+        ports:
+        - name: http
+          containerPort: 8080
+        # /healthz answers once the start-up load is done. With an empty claim
+        # that is the 290 MB download and a full routed build, several minutes;
+        # later starts load the snapshot in seconds.
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+          failureThreshold: 180
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+        volumeMounts:
+        - name: cache
+          mountPath: /cache
+        resources:
+          requests:
+            cpu: 100m
+            memory: 2Gi
+          limits:
+            cpu: "4"
+            memory: 4Gi
+      volumes:
+      - name: cache
+        persistentVolumeClaim:
+          claimName: lemanlive-cache

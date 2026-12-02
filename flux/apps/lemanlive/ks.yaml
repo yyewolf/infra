@@ -1,0 +1,23 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: lemanlive
+  namespace: flux-system
+spec:
+  # The two opentransportdata.swiss API keys are a SOPS Secret.
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-gpg
+  # envoy-proxy for the Gateway the route attaches to, longhorn for the class
+  # the claim names.
+  dependsOn:
+  - name: envoy-proxy
+  - name: longhorn
+  interval: 10m
+  path: ./flux/apps/lemanlive
+  prune: true
+  retryInterval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

@@ -1,0 +1,14 @@
+# The cache: the Swiss GTFS zip (about 290 MB) and the snapshot built from it
+# (about 350 MB), both rewritten when the feed changes. Everything in it is
+# downloaded or rebuilt on a start without it, so one replica and no backup job.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lemanlive-cache
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: longhorn-yolo
+  resources:
+    requests:
+      storage: 5Gi

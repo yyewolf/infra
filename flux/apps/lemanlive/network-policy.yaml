@@ -1,0 +1,52 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: lemanlive
+spec:
+  endpointSelector:
+    matchLabels:
+      app: lemanlive
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: envoy-gateway-system
+    toPorts:
+    - ports:
+      - port: "8080"
+        protocol: TCP
+  # The kubelet's probes originate from the node, not from a pod identity.
+  - fromEntities:
+    - host
+    - remote-node
+    - health
+  egress:
+  # DNS, with L7 visibility so the toFQDNs rule below can learn the addresses.
+  # This must stay the only DNS rule: a second, plain allow to kube-dns lets
+  # lookups bypass inspection and the FQDN entries never populate.
+  - toEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: kube-system
+        k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+      - port: "53"
+        protocol: TCP
+      rules:
+        dns:
+        - matchPattern: "*"
+  # What the server fetches: the timetable from data.opentransportdata.swiss,
+  # whose permalink redirects to a Cloudflare R2 bucket (the account is in the
+  # host name, hence the pattern), and the real-time and train formation APIs on
+  # api.opentransportdata.swiss. The real-time feed is answered with a redirect
+  # to largeapi.opentransportdata.swiss, which is why the three are a pattern:
+  # the names the publisher redirects between are its to change. The map style
+  # and tiles (tiles.openfreemap.org) are loaded by the browser.
+  - toFQDNs:
+    - matchPattern: "*.opentransportdata.swiss"
+    - matchPattern: "*.eu.r2.cloudflarestorage.com"
+    toPorts:
+    - ports:
+      - port: "443"
+        protocol: TCP

@@ -1,0 +1,40 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: lemanlive
+spec:
+  parentRefs:
+  - name: envoy-gateway
+    namespace: envoy-gateway-system
+    sectionName: yewolf.fr-tls
+  hostnames:
+  - "lemanlive.yewolf.fr"
+  rules:
+  # The live delay stream is one long-lived response (server-sent events). The
+  # gateway's default 15 s request timeout would cut it and make every client
+  # reconnect and refetch all trips each time.
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: lemanlive
+      port: 8080
+      weight: 1
+    matches:
+    - path:
+        type: Exact
+        value: /api/stream
+    timeouts:
+      request: 0s
+      backendRequest: 0s
+  # No ext-auth: the app is a public, read-only map. It has no accounts and
+  # nothing to write; the API keys stay on the server.
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: lemanlive
+      port: 8080
+      weight: 1
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
