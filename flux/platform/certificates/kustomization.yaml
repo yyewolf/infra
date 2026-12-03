@@ -4,6 +4,7 @@ namespace: cert-manager
 
 resources:
 - issuer.yaml
+- issuer-http01.yaml
 - api-token-sops.yaml
 - webhook/repository.yaml
 - webhook/release.yaml
@@ -15,4 +16,5 @@ resources:
 - uctf-io-wildcard.yaml
 - management-prod-01-clusters-uctf-io.yaml
 - management-prod-01-clusters-uctf-io-wildcard.yaml
+- leman-now.yaml
 - reference-grant.yaml

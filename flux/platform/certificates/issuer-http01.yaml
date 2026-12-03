@@ -1,0 +1,26 @@
+# For domains whose DNS is not at Infomaniak, so the `infomaniak` DNS-01
+# webhook cannot write the challenge record. Today that is leman.now, whose
+# zone is on Spaceship's nameservers. The challenge is answered by a solver pod
+# behind an HTTPRoute that cert-manager attaches to the Gateway's plaintext
+# listener; its Exact path match beats the catch-all https-redirect there.
+#
+# HTTP-01 cannot issue wildcards, and it needs the name to already resolve to
+# the edge: create the A/AAAA records before the Certificate.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-http01
+spec:
+  acme:
+    email: contact@yewolf.fr
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-http01
+    solvers:
+    - http01:
+        gatewayHTTPRoute:
+          parentRefs:
+          - kind: Gateway
+            name: envoy-gateway
+            namespace: envoy-gateway-system
+            sectionName: http

@@ -7,8 +7,14 @@ spec:
   - name: envoy-gateway
     namespace: envoy-gateway-system
     sectionName: yewolf.fr-tls
+  # Its own domain. Each listener only admits the hostname it carries, so the
+  # two parents split this list between them.
+  - name: envoy-gateway
+    namespace: envoy-gateway-system
+    sectionName: leman.now-apex-tls
   hostnames:
   - "lemanlive.yewolf.fr"
+  - "leman.now"
   rules:
   # The live delay stream is one long-lived response (server-sent events). The
   # gateway's default 15 s request timeout would cut it and make every client

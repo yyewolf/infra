@@ -1,0 +1,24 @@
+# apps/lemanlive at its own domain. The zone is on Spaceship, so HTTP-01; the
+# A/AAAA records there are static and point at the edge IPs in
+# platform/envoy-proxy/envoyproxy.yaml (external-dns does not manage this zone).
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: leman.now
+spec:
+  secretName: leman.now
+  privateKey:
+    algorithm: RSA
+    encoding: PKCS1
+    size: 4096
+  duration: 2160h # 90d
+  renewBefore: 360h # 15d
+  isCA: false
+  usages:
+    - server auth
+    - client auth
+  dnsNames:
+    - 'leman.now'
+  issuerRef:
+    name: letsencrypt-http01
+    kind: ClusterIssuer

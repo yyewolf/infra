@@ -20,3 +20,10 @@ spec:
       name: RetryOnFailure
   values:
     installCRDs: true
+    # For the `letsencrypt-http01` ClusterIssuer in platform/certificates: its
+    # solver answers challenges with an HTTPRoute on the Gateway's :80
+    # listener, which cert-manager only creates with Gateway API support on.
+    config:
+      apiVersion: controller.config.cert-manager.io/v1alpha1
+      kind: ControllerConfiguration
+      enableGatewayAPI: true

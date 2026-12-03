@@ -6,9 +6,10 @@
 # added later without needing to be edited. The redirect reuses the request's
 # own host and path, so it does not need to know them either.
 #
-# Nothing here is on the ACME path. The ClusterIssuer solves DNS-01 through
-# the Infomaniak webhook, so no HTTP-01 challenge is ever served on :80 and
-# redirecting the whole listener cannot break certificate renewal.
+# The `letsencrypt-http01` ClusterIssuer (domains not hosted at Infomaniak,
+# e.g. leman.now) does serve challenges on :80. Its solver attaches its own
+# HTTPRoute with a hostname and an Exact path, which takes precedence over this
+# hostless PathPrefix match, so the redirect does not catch them.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

@@ -118,6 +118,22 @@ spec:
     allowedRoutes:
       namespaces:
         from: All
+  # apps/lemanlive's own domain. Its zone is on Spaceship rather than
+  # Infomaniak, so the cert comes from the HTTP-01 issuer, not DNS-01.
+  - protocol: HTTPS
+    port: 443
+    name: leman.now-apex-tls
+    hostname: "leman.now"
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        group: ""
+        name: leman.now
+        namespace: cert-manager
+    allowedRoutes:
+      namespaces:
+        from: All
   - protocol: TLS
     port: 443
     name: unspecified-tls
