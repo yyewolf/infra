@@ -43,9 +43,15 @@ spec:
   # to largeapi.opentransportdata.swiss, which is why the three are a pattern:
   # the names the publisher redirects between are its to change. The map style
   # and tiles (tiles.openfreemap.org) are loaded by the browser.
+  #
+  # The track graph comes from a GitHub release: github.com answers with a
+  # redirect to release-assets.githubusercontent.com. Only the update-graph init
+  # container asks, but a policy selects pods, not containers.
   - toFQDNs:
     - matchPattern: "*.opentransportdata.swiss"
     - matchPattern: "*.eu.r2.cloudflarestorage.com"
+    - matchName: github.com
+    - matchName: release-assets.githubusercontent.com
     toPorts:
     - ports:
       - port: "443"

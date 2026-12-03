@@ -2,17 +2,16 @@
 # rewrites its snapshot in it, so the old pod must be gone before its
 # replacement starts.
 #
-# The image is built by hand for now (no CI yet), from the lemanlive repo:
-#   docker buildx build --platform linux/amd64 -t lemanlive-base .
-# and then one more layer with the track graph, which the Dockerfile does not
-# build (it needs 1 GB of OpenStreetMap extracts and `make graph`):
-#   FROM lemanlive-base
-#   COPY graph.bin /app/graph.bin
-#   ENV LEMANLIVE_GRAPH=/app/graph.bin
-# The graph is in the image and not on the claim because its format belongs to
-# the code that reads it: a server with another graph version draws straight
-# lines. The base is distroless static, so there is no shell and nothing writes
-# outside /cache: the root filesystem is read-only.
+# The image is the release CI publishes from the lemanlive repo (signed, with
+# SLSA provenance). The track graph is not in it: the update-graph init
+# container brings /cache/graph.bin to the one CI publishes every week, before
+# the server reads it. It runs the same image as the server, so it fetches the
+# graph-v<format> release of the format that code reads, and a server never
+# meets a graph of another version. The file is checked against its published
+# SHA-256 and swapped in with one rename; when it is already current nothing is
+# downloaded. A new graph is picked up at the next restart. The base is
+# distroless static, so there is no shell and nothing writes outside /cache:
+# the root filesystem is read-only.
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -37,9 +36,11 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       automountServiceAccountToken: false
-      containers:
-      - name: lemanlive
-        image: ghcr.io/yyewolf/lemanlive:0.4.1@sha256:a5c164c2bdb9397c1fa5bde9b55f63d6f027dcf6627bcfcc00bf3995781b3f01
+      initContainers:
+      - name: update-graph
+        image: ghcr.io/yyewolf/lemanlive:1.0.0@sha256:06ce9af76e098fdfaf7987b90c24fa27a3695427e1cccd0bd3d30b21b49a1502
+        args:
+        - update-graph
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -47,6 +48,32 @@ spec:
             drop:
             - ALL
         env:
+        - name: LEMANLIVE_GRAPH
+          value: /cache/graph.bin
+        volumeMounts:
+        - name: cache
+          mountPath: /cache
+        # The 150 MB file is streamed to disk, never held in memory.
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            cpu: "1"
+            memory: 256Mi
+      containers:
+      - name: lemanlive
+        image: ghcr.io/yyewolf/lemanlive:1.0.0@sha256:06ce9af76e098fdfaf7987b90c24fa27a3695427e1cccd0bd3d30b21b49a1502
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        env:
+        # Where update-graph put it.
+        - name: LEMANLIVE_GRAPH
+          value: /cache/graph.bin
         # The whole timetable is held in memory and a rebuild (a new feed, a
         # new graph) routes every trip: about 3 GiB resident at the peak. The
         # Go runtime is told to stay under the limit rather than find it.
