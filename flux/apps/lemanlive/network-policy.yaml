@@ -42,7 +42,12 @@ spec:
   # api.opentransportdata.swiss. The real-time feed is answered with a redirect
   # to largeapi.opentransportdata.swiss, which is why the three are a pattern:
   # the names the publisher redirects between are its to change. The map style
-  # and tiles (tiles.openfreemap.org) are loaded by the browser.
+  # and tiles (tiles.openfreemap.org), the aerial imagery and the elevation
+  # tiles (tiles.mapterhorn.com) are loaded by the browser.
+  #
+  # The official traces of the Geneva lines come from the canton's open data
+  # (vector.sitg.ge.ch, keyless, refreshed weekly). Without them the tpg
+  # vehicles are routed on the road and track graph as before.
   #
   # The track graph comes from a GitHub release: github.com answers with a
   # redirect to release-assets.githubusercontent.com. Only the update-graph init
@@ -50,6 +55,7 @@ spec:
   - toFQDNs:
     - matchPattern: "*.opentransportdata.swiss"
     - matchPattern: "*.eu.r2.cloudflarestorage.com"
+    - matchName: vector.sitg.ge.ch
     - matchName: github.com
     - matchName: release-assets.githubusercontent.com
     toPorts:
