@@ -38,7 +38,7 @@ spec:
       automountServiceAccountToken: false
       initContainers:
       - name: update-graph
-        image: ghcr.io/yyewolf/lemanlive:1.1.1@sha256:2470b4c36148c178ae31d88bf53c5f1c46f100ee552d72456172d16316c1a992
+        image: ghcr.io/yyewolf/lemanlive:1.2.0@sha256:9dc0abb6616ad5a489f5ced33509ed1f627740ac8fdd5d6fe12d8ed4311e8414
         args:
         - update-graph
         securityContext:
@@ -63,7 +63,7 @@ spec:
             memory: 256Mi
       containers:
       - name: lemanlive
-        image: ghcr.io/yyewolf/lemanlive:1.1.1@sha256:2470b4c36148c178ae31d88bf53c5f1c46f100ee552d72456172d16316c1a992
+        image: ghcr.io/yyewolf/lemanlive:1.2.0@sha256:9dc0abb6616ad5a489f5ced33509ed1f627740ac8fdd5d6fe12d8ed4311e8414
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
