@@ -22,4 +22,4 @@ spec:
     - series: "8.4"
       image: ghcr.io/cnmsql/cnmsql-instance:8.4.13-202612041857-bookworm@sha256:b4f6bd9dddb04c465ec73d8fe1da6ca1c44d1318237bd13b37bee6819df51300
     - series: "9.7"
-      image: ghcr.io/cnmsql/cnmsql-instance:9.7.2-202611281820-bookworm@sha256:faef3d5ed275dfac87b27b8a44fffc5e02f4dcbf5bc2c3a63f30c0a2e0704021
+      image: ghcr.io/cnmsql/cnmsql-instance:9.7.4-202612071541-bookworm@sha256:5e6926048aa802d6d81be55f5a8b14605af46a0d5676801ec52e093715c85ffd
