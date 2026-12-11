@@ -57,7 +57,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: mongodb
-        image: mirror.gcr.io/mongo:9.0.9@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff
+        image: mirror.gcr.io/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
         # The root account the entrypoint creates on an empty data directory.
         # It is only ever created once — changing these later renames nothing,
         # it just stops matching what is in the database.
