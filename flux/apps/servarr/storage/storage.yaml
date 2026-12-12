@@ -2,7 +2,7 @@
 # them lives on w-1's raidz1 and nowhere else. That is deliberate and it is not
 # a fallback from a better option:
 #
-#   - servarr-media has to be there. It is 2.1 TiB of media; no other pool in
+#   - servarr-media has to be there. It is ~2.8 TiB of media; no other pool in
 #     the cluster is even a tenth of that size.
 #   - the config claims could have gone on `longhorn` (3 replicas, on cp-0/1/2)
 #     and been genuinely more durable. They are here anyway because every pod
@@ -63,7 +63,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: servarr-media
   # No `recurring-job-group.longhorn.io/servarr-backup` label, deliberately:
-  # 2.9 TiB of re-downloadable media, and there is no S3 target on ng that
+  # ~2.8 TiB of re-downloadable media, and there is no S3 target on ng that
   # would take it. The configs beside it are the part that is expensive to
   # lose, and they carry the label.
 spec:
@@ -71,7 +71,11 @@ spec:
   storageClassName: big-pool
   resources:
     requests:
-      storage: 3500Gi
+      # Grown from 3500Gi on 2026-12-12 at 84% full. The ceiling is the sum of
+      # every big-pool request against the 12 TiB ext4 on the tank/longhorn
+      # zvol (over-provisioning is 100%), so this leaves ~5.4 TiB for the
+      # other big-pool claims. Grow-only: a PVC cannot shrink.
+      storage: 6000Gi
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
