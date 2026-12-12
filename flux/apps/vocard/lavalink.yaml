@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: lavalink
-        image: ghcr.io/lavalink-devs/lavalink:4.2.2@sha256:87ae53e60dc147c9dddb28e126ce503a26bc8d1477ed8d99543614677882afff
+        image: ghcr.io/lavalink-devs/lavalink:4.3.0@sha256:8fa81eeb4d7599536a4dfc2a4f1faab1b963280f63ae8c96805bc48672a85a8d
         env:
         # Spring relaxed binding: this is `lavalink.server.password`, and it
         # overrides application.yml — which is how the password stays out of
