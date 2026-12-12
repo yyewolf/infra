@@ -11,4 +11,4 @@ spec:
     operation: copy
   ref:
     tag: 0.11.0
-    digest: sha256:ed66459181deaa30b5ce96e5a04f23baa88e965fac778a952b16edbd9daeaf0d
+    digest: sha256:09f84848154d74d31534bf04497837f1bab3b112d05fc5c0aa67ac9ae1447b7d
