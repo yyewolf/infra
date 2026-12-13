@@ -36,6 +36,7 @@ resources:
 - platform/envoy-proxy/ks.yaml
 - platform/postgres/applications/vaultwarden/ks.yaml
 - platform/postgres/applications/umami/ks.yaml
+- platform/postgres/applications/rwbyadv3-preprod/ks.yaml
 - platform/postgres/applications/woodpecker/ks.yaml
 - platform/postgres/applications/uctf/ks.yaml
 - platform/postgres/applications/authentik/ks.yaml
@@ -56,6 +57,7 @@ resources:
 - apps/capsule/ks.yaml
 - apps/vaultwarden/ks.yaml
 - apps/umami/ks.yaml
+- apps/rwbyadv3-preprod/ks.yaml
 - apps/woodpecker/ks.yaml
 - apps/home-assistant/storage/ks.yaml
 - apps/home-assistant/ks.yaml

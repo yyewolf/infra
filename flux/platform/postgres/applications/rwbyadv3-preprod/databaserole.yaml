@@ -1,0 +1,14 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: rwbyadv3-preprod
+  namespace: postgres
+spec:
+  cluster:
+    name: postgres
+  # Underscore, not hyphen: a hyphenated name would need quoting in every SQL
+  # statement that names it.
+  name: rwbyadv3_preprod
+  login: true
+  passwordSecret:
+    name: rwbyadv3-preprod-db-credentials

@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: rwbyadv3-preprod
+  namespace: postgres
+spec:
+  cluster:
+    name: postgres
+  name: rwbyadv3_preprod
+  owner: rwbyadv3_preprod

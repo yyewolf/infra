@@ -1,0 +1,50 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: rwbyadv3-preprod
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: rwbyadv3
+  install:
+    strategy:
+      name: RetryOnFailure
+  upgrade:
+    strategy:
+      name: RetryOnFailure
+  values:
+    fullnameOverride: rwbyadv3-preprod
+
+    # Enables the /preprod commands and the "preprod" presence.
+    mode: preprod
+    publicURL: https://rwby-preprod.yewolf.fr
+
+    # secret-sops.yaml: the preprod Discord application, GitHub and top.gg.
+    existingSecret: rwbyadv3-preprod
+
+    database:
+      host: postgres-rw.postgres.svc.cluster.local
+      name: rwbyadv3_preprod
+      user: rwbyadv3_preprod
+      # Written into this namespace by the PushSecret in
+      # platform/postgres/applications/rwbyadv3-preprod. The pod stays pending
+      # on it until that has run.
+      existingSecret: rwbyadv3-preprod-db
+      passwordKey: password
+
+    config:
+      GITHUB_USERNAME: yyewolf
+      GITHUB_REPOSITORY: rwbyadv3
+
+    # One gateway connection and an in-process event bus: never more than one.
+    replicaCount: 1
+
+    httpRoute:
+      enabled: true
+      parentRefs:
+      - name: envoy-gateway
+        namespace: envoy-gateway-system
+        sectionName: yewolf.fr-tls
+      hostnames:
+      - rwby-preprod.yewolf.fr

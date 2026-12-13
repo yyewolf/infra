@@ -1,0 +1,22 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: rwbyadv3-preprod
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-gpg
+  dependsOn:
+  - name: envoy-proxy
+  # Deliberately not rwbyadv3-preprod-db: that one writes a Role into this
+  # namespace, so it is the half that waits. The pod stays pending on its
+  # missing database secret until the push lands.
+  interval: 10m
+  path: ./flux/apps/rwbyadv3-preprod
+  prune: true
+  retryInterval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

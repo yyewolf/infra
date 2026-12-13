@@ -1,0 +1,16 @@
+# Preprod follows every release candidate: rwbyadv3's CI publishes the chart as
+# X.Y.Z-rc.N on each push to main, with chart version == appVersion == image
+# tag, so `image.tag` stays empty in the HelmRelease. `-0` in the constraint is
+# what lets prereleases match. Prod will get its own OCIRepository on `>=0.0.0`.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: rwbyadv3
+spec:
+  interval: 5m
+  url: oci://ghcr.io/yyewolf/charts/rwbyadv3
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  ref:
+    semver: ">=0.0.0-0"
