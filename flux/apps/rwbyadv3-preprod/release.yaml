@@ -36,6 +36,8 @@ spec:
     config:
       GITHUB_USERNAME: yyewolf
       GITHUB_REPOSITORY: rwbyadv3
+      # The prod bot's vote page: preprod has no top.gg listing of its own.
+      TOPGG_URL: https://top.gg/bot/602105650968920094/vote
 
     # One gateway connection and an in-process event bus: never more than one.
     replicaCount: 1
