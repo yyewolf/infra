@@ -1,0 +1,34 @@
+# One gateway session, nothing else: the presence binary opens no intents,
+# no cache and serves no HTTP, so there is nothing to probe and no ingress.
+# Egress is `toCIDRSet: 0.0.0.0/0` minus the private ranges, as in
+# apps/rwbyadv3-preprod: the bot talks to the Discord gateway and API over
+# 443 and has no business on the LAN.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: rwbyadv3-presence
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: rwbyadv3-presence
+  egress:
+  - toEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: kube-system
+        k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: UDP
+      - port: "53"
+        protocol: TCP
+  - toCIDRSet:
+    - cidr: 0.0.0.0/0
+      except:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+    toPorts:
+    - ports:
+      - port: "443"
+        protocol: TCP

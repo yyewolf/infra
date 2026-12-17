@@ -58,6 +58,7 @@ resources:
 - apps/vaultwarden/ks.yaml
 - apps/umami/ks.yaml
 - apps/rwbyadv3-preprod/ks.yaml
+- apps/rwbyadv3-presence/ks.yaml
 - apps/woodpecker/ks.yaml
 - apps/home-assistant/storage/ks.yaml
 - apps/home-assistant/ks.yaml
