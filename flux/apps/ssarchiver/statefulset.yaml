@@ -30,7 +30,7 @@ spec:
       automountServiceAccountToken: false
       containers:
       - name: ssarchiver
-        image: ghcr.io/yyewolf/ssarchiver:0.7.17@sha256:c082a0086f9352946f288cec485435a1a6a6653204a91feda92552e5ec8ddf5a
+        image: ghcr.io/yyewolf/ssarchiver:0.7.20@sha256:09978fcfaf28be4df65649fc1a9f7df619fa17293d3d344edb28b769a35959bd
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
