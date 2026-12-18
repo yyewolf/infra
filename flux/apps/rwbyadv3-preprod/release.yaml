@@ -41,6 +41,8 @@ spec:
       # The preprod app's public key (not a secret): the Activity checks
       # Discord's proxy signatures with it.
       DISCORD_APP_PUBLIC_KEY: 6c2de0de3123f491f1d1b9f3e07d02d48d373e5bb00cfbae0c04cf178dd39a24
+      # Discord user ids allowed to use /admin and /admin/monitoring.
+      ADMIN_IDS: "144472011924570113"
 
     # One gateway connection and an in-process event bus: never more than one.
     replicaCount: 1
