@@ -26,7 +26,7 @@ spec:
       - name: presence
         # The bot image ships /presence next to /rwbyadv3; `beta` follows
         # every release candidate, so a rollout restart picks the newest one.
-        image: ghcr.io/yyewolf/rwbyadv3:beta
+        image: ghcr.io/yyewolf/rwbyadv3:beta@sha256:a2e1c84fd6189d1cfe384e2e2213b11f01ab359c7087ee72d6b17a671769dbbb
         imagePullPolicy: Always
         command: ["/presence"]
         env:
