@@ -46,7 +46,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: home-assistant
-        image: mirror.gcr.io/homeassistant/home-assistant:2026.12@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d
+        image: mirror.gcr.io/homeassistant/home-assistant:2026.12@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
         securityContext:
           # One of only two privileged workloads in this namespace, and the
           # reason ns/home-assistant is excluded from require-kata-for-privileged.
