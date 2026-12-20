@@ -187,7 +187,18 @@ body {
   text-align: center;
   padding: 20px;
 }
-.soon-mark { width: 52px; height: 52px; }
+/* The full avatar, big: it is the first thing a visitor sees. */
+.soon-mark {
+  width: clamp(150px, 32vw, 260px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16%;
+  /* A faint rim keeps the mark's dark square from melting into the page. */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ra-ink-faint) 45%, transparent),
+    0 0 70px color-mix(in srgb, var(--ra-team-red) 28%, transparent),
+    0 18px 40px rgb(0 0 0 / 45%);
+}
 .soon {
   margin: 0;
   font: 700 clamp(3.2rem, 11vw, 7.5rem)/1 var(--ra-font-display);
