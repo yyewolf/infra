@@ -1,0 +1,26 @@
+# Caddy serving the static landing page out of a ConfigMap, exactly the
+# dashboard's setup: it resolves no names and dials no backends, so the empty
+# egress list below turns enforcement on and permits nothing. Ingress is the
+# envoy edge proxy only, on the plaintext port Caddy listens on inside the
+# cluster; TLS terminates at the Gateway.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: rwbyadv3-site
+spec:
+  endpointSelector:
+    matchLabels:
+      app: caddy
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: envoy-gateway-system
+    toPorts:
+    - ports:
+      - port: "80"
+        protocol: TCP
+  - fromEntities:
+    - host
+    - remote-node
+    - health
+  egress: []

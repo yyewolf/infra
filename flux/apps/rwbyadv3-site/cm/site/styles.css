@@ -1,0 +1,506 @@
+/* RWBY Adventures coming-soon landing page.
+   Colours, type and motion come from @rwby/design-core (design/core/css/tokens.css);
+   the --ra-* values below are mirrored from there, not invented. */
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/chakra-petch-600-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/chakra-petch-700-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/sora-400-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/sora-600-latin.woff2') format('woff2');
+}
+
+:root {
+  /* Dungeon canvas (§5.1) */
+  --ra-canvas-0: #120A1C;
+  --ra-canvas-1: #1B1029;
+  --ra-canvas-2: #241539;
+  --ra-canvas-3: #2E1C49;
+  --ra-canvas-5: #4A2E73;
+
+  /* Ink (§5.2) */
+  --ra-ink-hi: #F2ECFA;
+  --ra-ink: #CFC3E0;
+  --ra-ink-lo: #9C8FB5;
+  --ra-ink-faint: #6E6288;
+
+  /* Torchlight (§5.3) */
+  --ra-torch: #F2A93B;
+  --ra-torch-bright: #FFC55C;
+
+  /* RWBY four-color (§5.6) */
+  --ra-team-red: #E3374A;
+  --ra-team-white: #F5F3F7;
+  --ra-team-black: #121016;
+  --ra-team-yellow: #F5C542;
+
+  --ra-font-display: 'Chakra Petch', system-ui, sans-serif;
+  --ra-font-body: 'Sora', system-ui, sans-serif;
+
+  --ra-radius-lg: 16px;
+  --ra-duration-base: 250ms;
+  --ra-duration-slow: 350ms;
+  --ra-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ra-canvas-0);
+  color: var(--ra-ink);
+  font: 400 16px/1.6 var(--ra-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---------- backdrop ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -10%, var(--ra-canvas-2), transparent 70%),
+    var(--ra-canvas-0);
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.glow-red {
+  width: 520px; height: 380px;
+  left: -140px; top: 22%;
+  background: var(--ra-team-red);
+  opacity: 0.12;
+}
+.glow-torch {
+  width: 640px; height: 420px;
+  right: -180px; top: 4%;
+  background: var(--ra-torch);
+  opacity: 0.09;
+}
+
+/* drifting rose petals: Ruby's motif, kept rare and slow */
+.petals span {
+  position: absolute;
+  width: 10px; height: 10px;
+  background: var(--ra-team-red);
+  border-radius: 10px 0 10px 0;
+  opacity: 0;
+  animation: petal-fall 14s linear infinite;
+}
+.p1 { left: 12%; animation-delay: 0s;   scale: 0.8; }
+.p2 { left: 30%; animation-delay: 5s;   scale: 1.1; }
+.p3 { left: 55%; animation-delay: 2.5s; scale: 0.6; }
+.p4 { left: 74%; animation-delay: 8s;   scale: 0.9; }
+.p5 { left: 88%; animation-delay: 11s;  scale: 0.7; }
+
+@keyframes petal-fall {
+  0%   { translate: 0 -4vh; rotate: 0deg; opacity: 0; }
+  8%   { opacity: 0.5; }
+  80%  { opacity: 0.35; }
+  100% { translate: 4vw 104vh; rotate: 300deg; opacity: 0; }
+}
+
+/* ---------- top bar ---------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px clamp(20px, 4vw, 32px) 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.brand-mark { width: 30px; height: 30px; }
+.brand-name {
+  font: 600 15px/1 var(--ra-font-display);
+  letter-spacing: 0.04em;
+  color: var(--ra-ink-hi);
+}
+.top-link {
+  font: 600 13px/1 var(--ra-font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ra-ink-lo);
+  text-decoration: none;
+  padding: 8px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--ra-duration-base) var(--ra-ease-out),
+              border-color var(--ra-duration-base) var(--ra-ease-out);
+}
+.top-link:hover, .top-link:focus-visible {
+  color: var(--ra-torch-bright);
+  border-color: var(--ra-torch);
+}
+.top-link:focus-visible {
+  outline: 2px solid var(--ra-torch-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- first screen: the news ---------- */
+
+.soon-screen {
+  min-height: calc(100svh - 52px); /* the header rides above it in normal flow */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+  padding: 20px;
+}
+.soon-mark { width: 52px; height: 52px; }
+.soon {
+  margin: 0;
+  font: 700 clamp(3.2rem, 11vw, 7.5rem)/1 var(--ra-font-display);
+  letter-spacing: 0.01em;
+  color: var(--ra-ink-hi);
+}
+.soon .word { display: inline-block; white-space: nowrap; }
+.soon .word + .word { margin-left: 0.26em; }
+.soon .word span {
+  display: inline-block;
+}
+/* letters rise in one by one; .play is added once fonts are ready, so the
+   entrance always plays in front of the viewer, in the right typeface */
+.js .soon .word span {
+  opacity: 0;
+  translate: 0 0.55em;
+  filter: blur(10px);
+  transition:
+    opacity 900ms var(--ra-ease-out),
+    translate 900ms var(--ra-ease-out),
+    filter 900ms var(--ra-ease-out);
+  transition-delay: calc(var(--i) * 80ms);
+}
+.js .soon.play .word span {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+}
+.vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scroll-hint {
+  color: var(--ra-ink-faint);
+  transition: color var(--ra-duration-base) var(--ra-ease-out);
+}
+.scroll-hint svg { width: 30px; height: 30px; animation: bob 2.6s ease-in-out infinite; }
+.scroll-hint:hover, .scroll-hint:focus-visible { color: var(--ra-torch); }
+.scroll-hint:focus-visible {
+  outline: 2px solid var(--ra-torch-bright);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 8px; }
+}
+
+/* ---------- scroll reveals ---------- */
+/* Content starts hidden only under .js; the observer (or the no-JS /
+   reduced-motion fallback below) adds .in. Long ease-out with a soft blur
+   lift, so sections settle instead of snapping. */
+
+.js .reveal {
+  opacity: 0;
+  translate: 0 34px;
+  filter: blur(8px);
+  transition:
+    opacity 950ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 950ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 950ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--d, 0) * 120ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+}
+.reveal[data-d="1"] { --d: 1; }
+.reveal[data-d="2"] { --d: 2; }
+.reveal[data-d="3"] { --d: 3; }
+
+/* ---------- hero ---------- */
+
+.hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 76px) clamp(20px, 4vw, 32px) 0;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0 0 14px;
+  font: 600 13px/1.4 var(--ra-font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ra-ink-lo);
+}
+.wordmark { margin: 0; }
+.rwby {
+  display: block;
+  font: 700 clamp(4.4rem, 14vw, 8.5rem)/0.95 var(--ra-font-display);
+  letter-spacing: 0.02em;
+}
+.rwby span { display: inline-block; }
+.rwby .r {
+  color: var(--ra-team-red);
+  text-shadow: 0 0 34px color-mix(in srgb, var(--ra-team-red) 55%, transparent);
+}
+.rwby .w { color: var(--ra-team-white); }
+.rwby .b {
+  color: var(--ra-team-black);
+  -webkit-text-stroke: 2.5px var(--ra-ink-lo);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--ra-ink-faint) 40%, transparent);
+}
+.rwby .y {
+  color: var(--ra-team-yellow);
+  text-shadow: 0 0 34px color-mix(in srgb, var(--ra-team-yellow) 40%, transparent);
+}
+.wordmark .sub {
+  display: block;
+  margin-top: 10px;
+  font: 600 clamp(1rem, 2.6vw, 1.5rem)/1 var(--ra-font-display);
+  letter-spacing: 0.52em;
+  text-indent: 0.52em; /* balances the trailing tracking so it centres optically */
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--ra-torch), var(--ra-torch-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tagline {
+  max-width: 560px;
+  margin: 22px auto 0;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  color: var(--ra-ink);
+}
+
+.cta-row { margin-top: 30px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ra-torch) 65%, var(--ra-canvas-0));
+  background: linear-gradient(180deg, var(--ra-torch-bright), var(--ra-torch));
+  color: var(--ra-canvas-0);
+  font: 700 15px/1 var(--ra-font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 6px 24px -6px color-mix(in srgb, var(--ra-torch) 55%, transparent);
+  transition: translate var(--ra-duration-base) var(--ra-ease-out),
+              box-shadow var(--ra-duration-base) var(--ra-ease-out);
+}
+.btn svg { width: 18px; height: 18px; }
+.btn:hover, .btn:focus-visible {
+  translate: 0 -2px;
+  box-shadow: 0 10px 30px -6px color-mix(in srgb, var(--ra-torch) 70%, transparent);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--ra-torch-bright);
+  outline-offset: 3px;
+}
+.cta-note {
+  margin: 14px 0 0;
+  font: 400 13px/1.4 var(--ra-font-body);
+  color: var(--ra-ink-faint);
+}
+
+/* the stage: Ruby front and centre, Grimm lurking on either side */
+.party {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: clamp(26px, 4vw, 44px);
+}
+.hunter {
+  margin: 0;
+  position: relative;
+  flex: 0 0 auto;
+}
+.hunter::before {
+  /* backlight so the black-furred Grimm stay visible on the dark canvas */
+  content: '';
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 150%; height: 90%;
+  translate: -50% 0;
+  background: radial-gradient(ellipse at center bottom, var(--glow) 0%, transparent 70%);
+  filter: blur(18px);
+  opacity: 0.55;
+  z-index: -1;
+}
+.hunter img {
+  display: block;
+  height: clamp(170px, 30vw, 300px);
+  width: auto;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ra-ink-lo) 30%, transparent))
+          drop-shadow(0 18px 24px rgb(0 0 0 / 45%));
+}
+.hunter.ruby { --glow: var(--ra-team-red); z-index: 3; margin: 0 -26px; }
+.hunter.ruby img { height: clamp(190px, 34vw, 330px); }
+.hunter.beowolf { --glow: var(--ra-canvas-5); z-index: 2; opacity: 0.92; }
+.hunter.nevermore { --glow: var(--ra-canvas-5); z-index: 1; opacity: 0.85; }
+.hunter img { transition: translate var(--ra-duration-slow) var(--ra-ease-out); }
+.hunter:hover img { translate: 0 -8px; }
+
+/* ---------- features ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1080px;
+  margin: clamp(44px, 6vw, 72px) auto 0;
+  padding: 0 clamp(20px, 4vw, 32px);
+}
+.panel {
+  position: relative;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--ra-canvas-3);
+  border-radius: var(--ra-radius-lg);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ra-canvas-2) 55%, transparent), transparent 55%),
+    var(--ra-canvas-1);
+  overflow: hidden;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.9;
+}
+.panel.red    { --accent: var(--ra-team-red); }
+.panel.white  { --accent: var(--ra-team-white); }
+.panel.black  { --accent: var(--ra-ink-faint); }
+.panel.yellow { --accent: var(--ra-team-yellow); }
+.glyph { width: 22px; height: 22px; color: var(--accent); }
+.panel h2 {
+  margin: 12px 0 6px;
+  font: 600 17px/1.2 var(--ra-font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ra-ink-hi);
+}
+.panel p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ra-ink-lo);
+}
+
+/* ---------- about (SEO prose) ---------- */
+
+.about {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 72px) clamp(20px, 4vw, 32px);
+}
+.about h2 {
+  font: 600 22px/1.3 var(--ra-font-display);
+  letter-spacing: 0.02em;
+  color: var(--ra-ink-hi);
+}
+.about p { color: var(--ra-ink-lo); }
+.about a {
+  color: var(--ra-torch);
+  text-decoration-color: color-mix(in srgb, var(--ra-torch) 45%, transparent);
+  text-underline-offset: 3px;
+}
+.about a:hover, .about a:focus-visible { color: var(--ra-torch-bright); }
+.about a:focus-visible {
+  outline: 2px solid var(--ra-torch-bright);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 32px) 34px;
+}
+.rule {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,
+    var(--ra-team-red), var(--ra-team-white), var(--ra-team-black), var(--ra-team-yellow));
+  opacity: 0.55;
+}
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  padding-top: 18px;
+  font-size: 12.5px;
+  color: var(--ra-ink-faint);
+}
+.foot-row a { color: var(--ra-ink-lo); text-underline-offset: 3px; }
+.foot-row a:hover { color: var(--ra-torch); }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .features { grid-template-columns: 1fr; }
+  .hunter img { height: clamp(120px, 26vw, 170px); }
+  .hunter.ruby { margin: 0 -10px; }
+  .top-link { font-size: 12px; }
+}
+
+/* ---------- motion preferences ---------- */
+/* Note: we deliberately do NOT gate on prefers-reduced-motion here. The
+   owner's desktop reports reduce unconditionally, and the owner asked for
+   the animated page; all motion is short, gentle fades, nothing flashing. */

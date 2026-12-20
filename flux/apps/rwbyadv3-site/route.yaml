@@ -1,0 +1,24 @@
+# The apex route. external-dns reads its hostname and owns the zone's A/AAAA
+# record for rwbyadventures.com at the edge IPs; the zone is fresh, so there is
+# no pre-existing record to collide with external-dns's TXT ownership scheme.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: rwbyadv3-site
+spec:
+  parentRefs:
+  - name: envoy-gateway
+    namespace: envoy-gateway-system
+    sectionName: rwbyadventures.com-apex-tls
+  hostnames:
+  - "rwbyadventures.com"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - group: ""
+      kind: Service
+      name: caddy
+      port: 80

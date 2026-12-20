@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: caddy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: caddy
+  template:
+    metadata:
+      labels:
+        app: caddy
+    spec:
+      containers:
+        - name: caddy
+          image: mirror.gcr.io/caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - NET_BIND_SERVICE
+            seccompProfile:
+              type: RuntimeDefault
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: caddyfile
+              mountPath: /etc/caddy/Caddyfile
+              subPath: Caddyfile
+            - name: site
+              mountPath: /srv
+          resources:
+            requests:
+              cpu: "0"
+              memory: "0Mi"
+            limits:
+              memory: "300Mi"
+              cpu: "300m"
+      volumes:
+        # Same ConfigMap, two views: the Caddyfile alone at its expected path,
+        # and the site tree at /srv via items so the on-disk layout keeps its
+        # assets/ subdirectories (ConfigMap keys may not contain slashes).
+        - name: caddyfile
+          configMap:
+            name: site-config
+            items:
+              - key: Caddyfile
+                path: Caddyfile
+        - name: site
+          configMap:
+            name: site-config
+            items:
+              - key: index.html
+                path: index.html
+              - key: styles.css
+                path: styles.css
+              - key: robots.txt
+                path: robots.txt
+              - key: sitemap.xml
+                path: sitemap.xml
+              - key: favicon.svg
+                path: favicon.svg
+              - key: favicon-32.png
+                path: favicon-32.png
+              - key: og.jpg
+                path: assets/img/og.jpg
+              - key: ruby.webp
+                path: assets/img/ruby.webp
+              - key: beowolf.webp
+                path: assets/img/beowolf.webp
+              - key: nevermore.webp
+                path: assets/img/nevermore.webp
+              - key: chakra-petch-600-latin.woff2
+                path: assets/fonts/chakra-petch-600-latin.woff2
+              - key: chakra-petch-700-latin.woff2
+                path: assets/fonts/chakra-petch-700-latin.woff2
+              - key: sora-400-latin.woff2
+                path: assets/fonts/sora-400-latin.woff2
+              - key: sora-600-latin.woff2
+                path: assets/fonts/sora-600-latin.woff2
+              - key: OFL.txt
+                path: assets/fonts/OFL.txt

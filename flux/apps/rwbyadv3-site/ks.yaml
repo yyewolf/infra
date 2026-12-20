@@ -1,0 +1,18 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: rwbyadv3-site
+  namespace: flux-system
+spec:
+  dependsOn:
+  # The Gateway listeners this HTTPRoute attaches to live in envoy-proxy, and
+  # the cert Secrets the listeners point at live in platform/certificates.
+  - name: envoy-proxy
+  - name: certificates
+  interval: 10m
+  path: ./flux/apps/rwbyadv3-site
+  prune: true
+  retryInterval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

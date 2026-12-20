@@ -1,0 +1,18 @@
+{
+	admin off
+	auto_https off
+}
+
+# Static landing page only. TLS terminates at the envoy Gateway; this Caddy
+# sees plaintext on :80 from the edge proxy alone. Anything that looks like an
+# asset gets a week of browser caching; the HTML itself stays uncacheable-ish
+# so copy edits land on the next visit.
+:80 {
+	encode gzip
+	root * /srv
+
+	@assets path *.webp *.jpg *.png *.svg *.woff2
+	header @assets Cache-Control "public, max-age=604800"
+
+	file_server
+}

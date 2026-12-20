@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rwbyadv3-site
+
+resources:
+- namespace.yaml
+- network-policy.yaml
+- deployment.yaml
+- service.yaml
+- route.yaml
+- www-redirect.yaml
+
+configMapGenerator:
+- name: site-config
+  files:
+  - Caddyfile=cm/Caddyfile
+  - index.html=cm/site/index.html
+  - styles.css=cm/site/styles.css
+  - robots.txt=cm/site/robots.txt
+  - sitemap.xml=cm/site/sitemap.xml
+  - favicon.svg=cm/site/favicon.svg
+  - favicon-32.png=cm/site/favicon-32.png
+  - og.jpg=cm/site/assets/img/og.jpg
+  - ruby.webp=cm/site/assets/img/ruby.webp
+  - beowolf.webp=cm/site/assets/img/beowolf.webp
+  - nevermore.webp=cm/site/assets/img/nevermore.webp
+  - chakra-petch-600-latin.woff2=cm/site/assets/fonts/chakra-petch-600-latin.woff2
+  - chakra-petch-700-latin.woff2=cm/site/assets/fonts/chakra-petch-700-latin.woff2
+  - sora-400-latin.woff2=cm/site/assets/fonts/sora-400-latin.woff2
+  - sora-600-latin.woff2=cm/site/assets/fonts/sora-600-latin.woff2
+  - OFL.txt=cm/site/assets/fonts/OFL.txt

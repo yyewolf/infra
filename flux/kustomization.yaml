@@ -59,6 +59,7 @@ resources:
 - apps/umami/ks.yaml
 - apps/rwbyadv3-preprod/ks.yaml
 - apps/rwbyadv3-presence/ks.yaml
+- apps/rwbyadv3-site/ks.yaml
 - apps/woodpecker/ks.yaml
 - apps/home-assistant/storage/ks.yaml
 - apps/home-assistant/ks.yaml
