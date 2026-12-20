@@ -1,6 +1,8 @@
-# The apex route. external-dns reads its hostname and owns the zone's A/AAAA
-# record for rwbyadventures.com at the edge IPs; the zone is fresh, so there is
-# no pre-existing record to collide with external-dns's TXT ownership scheme.
+# The apex route. The zone's A/AAAA records for rwbyadventures.com are pinned
+# by hand at the edge IPs: the Infomaniak webhook cannot create the ownership
+# TXTs external-dns wants for a zone apex (it names them k8s-a-<zone>, which
+# sits outside the zone), so external-dns leaves the apex records alone, like
+# the other hand-pinned records in this cluster. www is managed by the route.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
