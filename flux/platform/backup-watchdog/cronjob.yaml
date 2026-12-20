@@ -43,7 +43,7 @@ spec:
             # incarnation of this job ran `apk add curl jq` at the top of
             # every execution, which put a package mirror on the critical path
             # of the thing meant to tell you when things are broken.
-            image: mirror.gcr.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa
+            image: mirror.gcr.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9
             imagePullPolicy: IfNotPresent
             env:
             # How old the newest backup may be before it is flagged. 26h,
