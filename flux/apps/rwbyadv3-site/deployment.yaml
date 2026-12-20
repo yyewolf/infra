@@ -65,6 +65,8 @@ spec:
                 path: favicon.svg
               - key: favicon-32.png
                 path: favicon-32.png
+              - key: apple-touch-icon.png
+                path: apple-touch-icon.png
               - key: og.jpg
                 path: assets/img/og.jpg
               - key: ruby.webp

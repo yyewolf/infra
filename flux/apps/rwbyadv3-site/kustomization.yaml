@@ -20,6 +20,7 @@ configMapGenerator:
   - sitemap.xml=cm/site/sitemap.xml
   - favicon.svg=cm/site/favicon.svg
   - favicon-32.png=cm/site/favicon-32.png
+  - apple-touch-icon.png=cm/site/apple-touch-icon.png
   - og.jpg=cm/site/assets/img/og.jpg
   - ruby.webp=cm/site/assets/img/ruby.webp
   - beowolf.webp=cm/site/assets/img/beowolf.webp

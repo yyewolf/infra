@@ -1,6 +1,8 @@
 # source-controller's default artifact patterns exclude common bitmap
-# formats, and the landing page ships two: the 32px PNG favicon and the 1200x630
-# JPEG OG card. Negations must come after the defaults for gitignore's
-# last-match-wins to re-include them, which these do by living here.
+# formats, and the landing page ships three: the 32px PNG favicon, the 180px
+# apple touch icon and the 1200x630 JPEG OG card. Negations must come after
+# the defaults for gitignore's last-match-wins to re-include them, which these
+# do by living here.
 !flux/apps/rwbyadv3-site/cm/site/favicon-32.png
+!flux/apps/rwbyadv3-site/cm/site/apple-touch-icon.png
 !flux/apps/rwbyadv3-site/cm/site/assets/img/og.jpg
