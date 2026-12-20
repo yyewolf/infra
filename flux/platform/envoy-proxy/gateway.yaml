@@ -134,6 +134,39 @@ spec:
     allowedRoutes:
       namespaces:
         from: All
+  # apps/rwbyadv3-site's domain, bought at Infomaniak like the others, so the
+  # DNS-01 issuer and external-dns can both manage the zone with the tokens
+  # already in the cluster. Apex serves the site; the wildcard listener exists
+  # so www (and any future subdomain) can terminate here, and www redirects to
+  # the apex via apps/rwbyadv3-site/www-redirect.yaml.
+  - protocol: HTTPS
+    port: 443
+    name: rwbyadventures.com-tls
+    hostname: "*.rwbyadventures.com"
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        group: ""
+        name: rwbyadventures.com-wildcard
+        namespace: cert-manager
+    allowedRoutes:
+      namespaces:
+        from: All
+  - protocol: HTTPS
+    port: 443
+    name: rwbyadventures.com-apex-tls
+    hostname: "rwbyadventures.com"
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - kind: Secret
+        group: ""
+        name: rwbyadventures.com
+        namespace: cert-manager
+    allowedRoutes:
+      namespaces:
+        from: All
   - protocol: TLS
     port: 443
     name: unspecified-tls

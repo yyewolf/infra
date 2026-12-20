@@ -14,6 +14,8 @@ resources:
 - hackcorp-net.yaml
 - uctf-io.yaml
 - uctf-io-wildcard.yaml
+- rwbyadventures-com.yaml
+- rwbyadventures-com-wildcard.yaml
 - management-prod-01-clusters-uctf-io.yaml
 - management-prod-01-clusters-uctf-io-wildcard.yaml
 - leman-now.yaml

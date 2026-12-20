@@ -44,9 +44,10 @@ spec:
     enableGatewayListenerSets: true
 
     domainFilters:
-    - yewolf.fr
+    - «redacted:secret-source».fr
     - hackcorp.net
     - uctf.io
+    - rwbyadventures.com
 
     managedRecordTypes:
     - A
