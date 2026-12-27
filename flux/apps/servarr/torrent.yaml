@@ -121,7 +121,7 @@ spec:
             cpu: 2000m
             memory: 2Gi
       - name: rustatio
-        image: ghcr.io/takitsu21/rustatio:2.19.2@sha256:fa20974215350948a4afaeb483b48eeda6608e28937713c4c17eb6636b61828a
+        image: ghcr.io/takitsu21/rustatio:2.20.1@sha256:e4e1a04c34d1868407d61df9dc314052e7092c2c8265a53f1f19eaa766a5605b
         # PUID/gosu image: the entrypoint chowns /app and /data, so it needs
         # CHOWN/SETUID. Keep the default capability set; harden with
         # no-privilege-escalation and seccomp only.
