@@ -1,0 +1,12 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: rwbyadv3
+  namespace: postgres
+spec:
+  cluster:
+    name: postgres
+  name: rwbyadv3
+  login: true
+  passwordSecret:
+    name: rwbyadv3-db-credentials

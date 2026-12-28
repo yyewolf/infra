@@ -1,0 +1,15 @@
+# Prod takes stable releases only: Promote publishes the chart as X.Y.Z, with
+# chart version == appVersion == image tag, so `image.tag` stays empty in the
+# HelmRelease. Nothing deploys until 2.0.0, the first stable chart, exists.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: rwbyadv3
+spec:
+  interval: 5m
+  url: oci://ghcr.io/yyewolf/charts/rwbyadv3
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy
+  ref:
+    semver: ">=2.0.0"

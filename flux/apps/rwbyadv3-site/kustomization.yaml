@@ -7,7 +7,8 @@ resources:
 - network-policy.yaml
 - deployment.yaml
 - service.yaml
-- route.yaml
+# route.yaml stays out: apps/rwbyadv3 owns the apex now. Putting it back, and
+# taking the bot's httpRoute out, brings the landing page back.
 - www-redirect.yaml
 
 configMapGenerator:
