@@ -1,4 +1,4 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: rwbyadv3-presence
+  name: rwbyadv3
