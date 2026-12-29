@@ -42,6 +42,16 @@ machine:
       # a wider mask, and a podCIDR is immutable once assigned, so that would
       # only reach nodes that join afterwards.
       maxPods: 220
+      # Image GC has to start well before the eviction manager does. The
+      # defaults (GC at 85% used) coincide exactly with evictionHard
+      # imagefs.available 15%, so GC never ran on its own: the first image
+      # cleanup on cp-1 after a boot was the eviction manager's, mid-rollout,
+      # with DiskPressure tainting the node and Longhorn refusing to attach
+      # volumes there. CI steps run on the control planes and leave hundreds
+      # of unused images behind, so also age them out.
+      imageGCHighThresholdPercent: 70
+      imageGCLowThresholdPercent: 55
+      imageMaximumGCAge: 168h
 
   sysctls:
     # Cilium and most ingress paths want a larger conntrack table and inotify
