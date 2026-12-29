@@ -10,7 +10,7 @@
 # Build and push (from the repo root):
 #   docker buildx build --platform linux/amd64 --push \
 #     -t ghcr.io/yyewolf/jmap-mcp:0.6.5-1 images/jmap-mcp
-ARG DENO_IMAGE=docker.io/denoland/deno:2.9.9@sha256:e67caa938875cd44bfa65eb1eca61b5a3f8468da63180d0bdbec293523af3458
+ARG DENO_IMAGE=docker.io/denoland/deno:2.9.10@sha256:1a0ab94dea00a082299e85063c19ffb821ab797f3c5f7539212a866bb1ebe34c
 
 FROM ${DENO_IMAGE}
 
