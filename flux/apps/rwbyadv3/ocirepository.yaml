@@ -6,7 +6,7 @@ kind: OCIRepository
 metadata:
   name: rwbyadv3
 spec:
-  interval: 5m
+  interval: 1m
   url: oci://ghcr.io/yyewolf/charts/rwbyadv3
   layerSelector:
     mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
