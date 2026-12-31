@@ -132,9 +132,7 @@ spec:
         configMap:
           name: stalwart-config
       - name: data
-        # v1's store. stalwart-data is the frozen v0.16 one — see pvc.yaml.
-        # Pointing this back at it is only a rollback together with the
-        # v0.16.27 image: v1 refuses a v0.16 store and the reverse.
+        # v1's store. The frozen v0.16 claim it replaced has been deleted.
         persistentVolumeClaim:
           claimName: stalwart-data-v1
       - name: tls
