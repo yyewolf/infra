@@ -38,7 +38,7 @@ spec:
       TOPGG_URL: https://top.gg/bot/602105650968920094/vote
       # How many servers may get the "we are back" post overall. Raise it to
       # go on, 0 stops it.
-      COMEBACK_TOTAL: "10"
+      COMEBACK_TOTAL: "880"
       # The app's public key (not a secret): the Activity checks
       # Discord's proxy signatures with it.
       DISCORD_APP_PUBLIC_KEY: 138bd9f7631222783dcac6016c2ea9aa75249bf7b0dfa75cbb4b1385282a0e6c
